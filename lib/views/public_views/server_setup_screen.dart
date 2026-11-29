@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:mytoothadmin/utils/app_constants/app_theme_constants.dart';
+import 'package:mytoothadmin/utils/app_constants/colors_constant.dart';
+
 import '../../server_config.dart';
 import '../../services/notification/websocket_service.dart';
 
@@ -44,8 +47,9 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
   }
 
   Future<void> _connect({required bool useDefault}) async {
-    final host =
-        useDefault ? ServerConfig.defaultHost : _cleanHost(_hostCtrl.text);
+    final host = useDefault
+        ? ServerConfig.defaultHost
+        : _cleanHost(_hostCtrl.text);
     final port = useDefault ? ServerConfig.defaultPort : _portCtrl.text.trim();
 
     if (host.isEmpty || int.tryParse(port) == null) {
@@ -63,8 +67,10 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
     setState(() => _testing = false);
 
     if (!ok) {
-      setState(() => _error =
-          'تعذر الوصول إلى $host:$port\nتأكد أن السيرفر شغال وأن الجهازين على نفس الشبكة');
+      setState(
+        () => _error =
+            'تعذر الوصول إلى $host:$port\nتأكد أن السيرفر شغال وأن الجهازين على نفس الشبكة',
+      );
       return;
     }
 
@@ -81,6 +87,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        backgroundColor: AppColors.primary,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -91,19 +98,32 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
                 children: [
                   const Icon(Icons.dns_rounded, size: 64),
                   const SizedBox(height: 12),
-                  const Text('الاتصال بالسيرفر',
-                      textAlign: TextAlign.center,
-                      style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const Text(
+                    'الاتصال بالسيرفر',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
                   const SizedBox(height: 24),
                   ElevatedButton(
-                    onPressed:
-                        _testing ? null : () => _connect(useDefault: true),
+                    style: ElevatedButton.styleFrom(
+                      shape: BeveledRectangleBorder(
+                        borderRadius: AppThemeConstants.borderRadius,
+                      ),
+                    ),
+                    onPressed: _testing
+                        ? null
+                        : () => _connect(useDefault: true),
                     child: Text(
-                        'استخدام الافتراضي (${ServerConfig.defaultHost}:${ServerConfig.defaultPort})'),
+                      'استخدام الافتراضي (${ServerConfig.defaultHost}:${ServerConfig.defaultPort})',
+                    ),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      shape: BeveledRectangleBorder(
+                        borderRadius: AppThemeConstants.borderRadius,
+                      ),
+                    ),
                     onPressed: _testing
                         ? null
                         : () => setState(() => _manual = !_manual),
@@ -117,7 +137,6 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
                       textDirection: TextDirection.ltr,
                       decoration: const InputDecoration(
                         labelText: 'عنوان السيرفر (IP)',
-                        hintText: '192.168.43.50',
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -133,8 +152,9 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
                     ),
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed:
-                          _testing ? null : () => _connect(useDefault: false),
+                      onPressed: _testing
+                          ? null
+                          : () => _connect(useDefault: false),
                       child: const Text('اتصال'),
                     ),
                   ],
@@ -144,9 +164,11 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
                   ],
                   if (_error != null) ...[
                     const SizedBox(height: 16),
-                    Text(_error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.red)),
+                    Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red),
+                    ),
                   ],
                 ],
               ),

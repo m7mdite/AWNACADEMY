@@ -10,6 +10,7 @@ import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
 import '../widgets/admin_menu_widgets.dart';
 import '../users/admin_actions_screen.dart';
+import '../ml/ml_models_screen.dart';
 
 class AdminUsersScreen extends StatelessWidget {
   final AdminUsersControllerImpl controller = Get.put(
@@ -143,6 +144,12 @@ class AdminUsersScreen extends StatelessWidget {
                             icon: Icons.history,
                             color: AppColors.primaryAccent,
                             onTap: () => Get.to(() => const AdminActionsScreen()),
+                          ),
+                           AdminMenuCard(
+                            title: 'الموديلات الذكية',
+                            icon: Icons.psychology_outlined,
+                            color: AppColors.primaryAccent,
+                            onTap: () => Get.to(() => const MlModelsScreen()),
                           ),
                         ],
                       ),

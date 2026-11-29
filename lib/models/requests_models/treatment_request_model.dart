@@ -22,6 +22,9 @@ class TreatmentRequestModel {
   String? feedback; 
 
   Course? courseInfoAlt;
+   String? rejectionNote; 
+  String? rejectedAt;
+  String? completedAt;
   String? caseTypeId;
 
   TreatmentRequestModel({
@@ -41,11 +44,13 @@ class TreatmentRequestModel {
     this.courseInfo,
     this.courseInfoAlt,
     this.caseTypeId,
-    this.rating, // إضافة خاصية التقييم
-    this.feedback, // إضافة خاصية التعليقات
+    this.rating,
+    this.rejectionNote,
+    this.rejectedAt,
+    this.completedAt,
+    this.feedback, 
   });
 
-  // fromJson موحد يتعامل مع كلا النوعين
   factory TreatmentRequestModel.fromJson(Map<String, dynamic> json) {
 
     return TreatmentRequestModel(
@@ -55,56 +60,47 @@ class TreatmentRequestModel {
       photos: json['photos'] is Map ? CasePhotos.fromJson(json['photos'] as Map) : null,
       retakeRequest: RetakeRequest.tryParse(json['retake_request']),
 
-      rating: json['rating'], // إضافة خاصية التقييم
-      feedback: json['feedback'], // إضافة خاصية التعليقات
-      // patient - موجود في كلا النوعين
+      rating: json['rating'], 
+      feedback: json['feedback'], 
       patient: json['patient'] != null
           ? Patient.fromJson(json['patient'] as Map<String, dynamic>)
           : null,
 
-      // status - فقط في TreatmentRequestProcessingSModel
       status: json['status'],
 
-      // requestion - موجود في كلا النوعين
       requestion: json['Requestion'] != null
           ? Requestion.fromJson(json['Requestion'])
           : null,
 
-      // overseer - فقط في TreatmentRequestProcessingSModel
       overseer:
           json['overseer'] != null ? Patient.fromJson(json['overseer']) : null,
-
-      // student - فقط في TreatmentRequestProcessingSModel
       student:
           json['student'] != null ? Patient.fromJson(json['student']) : null,
 
-      // dateOfAccepting - فقط في TreatmentRequestProcessingSModel
       dateOfAccepting: json['date_of_accepting'],
 
-      // caseType - موجود في كلا النوعين لكن بشكل مختلف
       caseType: json['case_type'] != null && json['case_type'] is Map
           ? CaseType.fromJson(json['case_type'])
           : null,
 
-      // stageEvaluations - فقط في TreatmentRequestProcessingSModel
       stageEvaluations: json['stage_evaluations'] != null
           ? (json['stage_evaluations'] as List)
               .map((v) => StageEvaluation.fromJson(v))
               .toList()
           : null,
 
-      // courseInfo - فقط في TreatmentRequestProcessingSModel
       courseInfo: json['course_info'] != null && json['course_info'] is Map
           ? CourseInfo.fromJson(json['course_info'])
           : null,
 
-      // courseInfoAlt - فقط في PendingRequestModel
       courseInfoAlt: json['course_info'] != null && json['course_info'] is Map
           ? Course.fromJson(json['course_info'])
           : null,
 
-      // caseTypeId - إذا كان case_type عبارة عن String فقط (في PendingRequestModel)
       caseTypeId: json['case_type'] is String ? json['case_type'] : null,
+      rejectionNote: json['note']?.toString(),
+      rejectedAt: json['rejected_At']?.toString(),
+      completedAt: json['completedAt']?.toString(),
     );
   }
 

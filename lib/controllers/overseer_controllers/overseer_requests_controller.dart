@@ -10,6 +10,7 @@ import '../../utils/app_constants/status_request.dart';
 import '../../views/overseer_views/overseer_view_request_processing.dart';
 import '../../views/widgets/dialog/submit_dialog.dart';
 import '../../views/widgets/requests/overseer_manage_request.dart';
+import '../../views/widgets/requests/show_request.dart';
 import '../../views/widgets/requests/overseer_reject_request.dart';
 
 abstract class OverseerRequestsController extends GetxController {
@@ -28,6 +29,12 @@ abstract class OverseerRequestsController extends GetxController {
 
 class OverseerRequestsControllerImpl extends OverseerRequestsController {
   List<TreatmentRequestModel> requestList = <TreatmentRequestModel>[];
+  // الحالات المكتملة والمرفوضة الخاصة بهذا المشرف (للأرشيف)
+  List<TreatmentRequestModel> finishedList = <TreatmentRequestModel>[];
+  List<TreatmentRequestModel> rejectedList = <TreatmentRequestModel>[];
+  bool loadingProcessing = false;
+  bool loadingFinished = false;
+  bool loadingRejected = false;
   TreatmentRequestModel selectRequest = TreatmentRequestModel();
   List<TreatmentModel> treatments = <TreatmentModel>[];
   RequestRemote requestRemote = RequestRemote(Get.find());
@@ -74,6 +81,9 @@ class OverseerRequestsControllerImpl extends OverseerRequestsController {
         );
         Get.close(1);
         getProcessingRequest();
+        // الإنهاء/الرفض ينقل الحالة من "قيد المعالجة" إلى الأرشيف
+        getFinishedRequests();
+        getRejectedRequests();
       case ApiFailure(:final message):
         showsnack(title: "خطأ", message: message ?? "فشلت العملية");
     }
@@ -84,6 +94,8 @@ class OverseerRequestsControllerImpl extends OverseerRequestsController {
     formatTextEditing();
     getAllTreatment();
     getProcessingRequest();
+    getFinishedRequests();
+    getRejectedRequests();
     update();
     super.onInit();
   }
@@ -91,6 +103,7 @@ class OverseerRequestsControllerImpl extends OverseerRequestsController {
   @override
   getProcessingRequest() async {
     requestList = [];
+    loadingProcessing = true;
     statusRequest = StatusRequest.loading;
     update();
     final result = await _call(requestRemote.getTreatmentRequestsForOverseer);
@@ -102,7 +115,48 @@ class OverseerRequestsControllerImpl extends OverseerRequestsController {
       case ApiFailure(:final message):
         showsnack(title: "خطأ", message: message ?? "تعذر تحميل الطلبات");
     }
+    loadingProcessing = false;
     update();
+  }
+
+  /// الحالات المكتملة التي أشرفت عليها.
+  Future<void> getFinishedRequests() async {
+    loadingFinished = true;
+    update();
+    final result = await _call(requestRemote.getCompletedRequest);
+    switch (result) {
+      case ApiSuccess(data: final body):
+        finishedList = (body['data'] as List)
+            .map((e) => TreatmentRequestModel.fromJson(e))
+            .toList();
+      case ApiFailure(:final message):
+        showsnack(title: "خطأ", message: message ?? "تعذر تحميل الحالات المكتملة");
+    }
+    loadingFinished = false;
+    update();
+  }
+
+  /// الحالات التي رفضتها (مع سبب الرفض).
+  Future<void> getRejectedRequests() async {
+    loadingRejected = true;
+    update();
+    final result = await _call(requestRemote.getRejectedPatientRequest);
+    switch (result) {
+      case ApiSuccess(data: final body):
+        rejectedList = (body['data'] as List)
+            .map((e) => TreatmentRequestModel.fromJson(e))
+            .toList();
+      case ApiFailure(:final message):
+        showsnack(title: "خطأ", message: message ?? "تعذر تحميل الحالات المرفوضة");
+    }
+    loadingRejected = false;
+    update();
+  }
+
+  /// عرض تفاصيل حالة مكتملة/مرفوضة (قراءة فقط، بدون أزرار إدارة).
+  void showArchivedRequest(TreatmentRequestModel request) {
+    selectRequest = request;
+    Get.dialog(ShowRequest(requestModel: request));
   }
 
   @override
