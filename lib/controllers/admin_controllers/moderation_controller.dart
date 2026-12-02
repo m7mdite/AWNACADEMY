@@ -52,8 +52,8 @@ class ModerationController extends GetxController {
     final result = await _crud.putData(_url(userId), {
       'action': action,
       if (reason != null && reason.isNotEmpty) 'reason': reason,
-      if (days != null) 'days': days,
-      if (reportId != null) 'reportId': reportId,
+      'days': ?days,
+      'reportId': ?reportId,
     });
 
     ModerationResult? out;

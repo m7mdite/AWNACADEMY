@@ -3,8 +3,7 @@ enum StatusRequest {
   success,
   failure,
   serverFailure,
-  offlinefailure,
   none,
-  unauthenticated,
+  // unauthenticated,
   offlineFailure
 }

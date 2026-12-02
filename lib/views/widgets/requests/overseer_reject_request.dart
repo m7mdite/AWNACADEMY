@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/overseer_controllers/overseer_requests_controller.dart';
 import '../../../models/requests_models/treatment_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../auth_text_form_field.dart';
 
 class OverseerRejectRequest extends StatelessWidget {

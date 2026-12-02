@@ -6,7 +6,7 @@ import '../../../controllers/theme_controller.dart';
 import '../../../models/conversations_models/conversation_model.dart';
 import '../../../models/conversations_models/message_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
 import '../profile_view.dart';
@@ -30,14 +30,13 @@ class ChatScreen extends StatelessWidget {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background, 
           appBar: CustomAppBar(
             actions: [
               CustomIconAppBar(
                 iconData: Icons.menu_outlined,
                 onTap: () => Get.to(
                     () => ProfileView(userId: otherPartyProfile.userId, mode: ProfileViewMode.page)),
-                    // () => PublicProfileScreen(userId: otherPartyProfile.userId!)),
               )
             ],
             automaticallyImplyLeading: true,
@@ -48,7 +47,6 @@ class ChatScreen extends StatelessWidget {
             titleWidget: InkWell(
               onTap: () => Get.to(
                   () => ProfileView(userId: otherPartyProfile.userId, mode: ProfileViewMode.page)),
-                  // () => PublicProfileScreen(userId: otherPartyProfile.userId!)),
               borderRadius: BorderRadius.circular(30),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -66,7 +64,7 @@ class ChatScreen extends StatelessWidget {
                   Text(
                     otherPartyProfile.fullName ?? "ماكو اسم",
                     style:
-                        const TextStyle(color: AppColors.white, fontSize: 18),
+                        const TextStyle(color: AppColors.white, fontSize: 16),
                   ),
                 ],
               ),

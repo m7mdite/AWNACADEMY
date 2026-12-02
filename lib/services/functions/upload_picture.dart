@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 
 Future<File?> uploadPicture() async {
   Completer<File?> completer = Completer(); // لإنتظار النتيجة

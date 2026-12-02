@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/admin_controllers/admin_reports_controller.dart';
 import '../../../models/admin_models/report_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../widgets/moderation_sheet.dart';
 

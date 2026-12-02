@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 
 class AuthTextFormField extends StatelessWidget {
   final String label;

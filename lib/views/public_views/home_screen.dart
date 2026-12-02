@@ -12,7 +12,7 @@ import '../../models/dashboard_model.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../utils/app_constants/app_images_constant.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../admin_views/admin_notify_dialog.dart';
 import '../admin_views/advertisement_management_screen.dart';
 import '../admin_views/widgets/admin_stats_section.dart';
@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background, // ✅
+      backgroundColor: AppColors.background, 
       appBar: CustomAppBar(
         title: "الرئيسية",
         actions: [
@@ -45,7 +45,7 @@ class HomeScreen extends StatelessWidget {
           CustomIconAppBar(
             iconData: Icons.notifications,
             onTap: ()  {
-                Get.toNamed(AppRroute.conversations);
+                Get.toNamed(AppRroute.notificationsView);
               
             },
             reverseColors: true,
@@ -56,7 +56,7 @@ class HomeScreen extends StatelessWidget {
           final pic = settingController.profilePicture.value;
           return InkWell(
            onTap: ()  {
-                Get.toNamed(AppRroute.conversations);
+                Get.toNamed(AppRroute.unifiedProfileScreen);
               
             },
             child: CustomPhotoAppBar(pic: pic),
@@ -112,7 +112,6 @@ class HomeScreen extends StatelessWidget {
       body: RefreshIndicator(
         onRefresh: () async {
           controller.onInit();
-          // الأدمن: تحديث الإحصاءات المدمجة بالصفحة الرئيسية أيضًا
           if (settingController.role.value == 'admin' &&
               Get.isRegistered<AdminStatsController>()) {
             await Get.find<AdminStatsController>().fetchStats();
@@ -531,8 +530,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// ✅ رجع لمكانه الأصلي كقسم بالجسم (بدل ما كان مؤقتاً جوا
-  /// floatingActionButton)، ويظهر لغير الأدمن بس.
   Widget _buildAiChatSection() {
     return AnimationConfiguration.staggeredList(
       position: 2,
@@ -579,9 +576,6 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-  /// زر بشكل حبة دواء (pill) للاستخدام حصراً جوا floatingActionButton —
-  /// نفس ستايل زر الأدمن القديم "إرسال إشعار للجميع"، بس بلون قابل
-  /// للتخصيص عشان يميّز كل إجراء عن التاني.
   Widget _floatingPillButton({
     required IconData icon,
     required String label,

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../controllers/admin_controllers/moderation_controller.dart';
 import '../../../models/admin_models/moderation_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/date_format_ar.dart';
 
 String _roleLabel(String role) {

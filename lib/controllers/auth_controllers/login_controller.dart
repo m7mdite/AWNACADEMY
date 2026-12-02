@@ -5,7 +5,7 @@ import '../../services/notification/websocket_service.dart';
 import '../../services/remote/crud.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../services/remote/public_remotes/auth_remote.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../../utils/app_constants/status_request.dart';
 
 abstract class LoginController extends GetxController {

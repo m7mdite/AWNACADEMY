@@ -1,20 +1,12 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
-/// أنواع الثيمات المتوفرة بالتطبيق
+import '../app_instance.dart';
 enum AppThemeType { blue, dark, pink }
 
-/// ThemeController
-/// -----------------------------------------------------------------
-/// كونترولر بسيط يحفظ الثيم الحالي، يخزنه بالـ GetStorage عشان
-/// يرجع نفسه لما المستخدم يفتح التطبيق من جديد، وينادي
-/// Get.forceAppUpdate() عند التبديل عشان يعيد بناء كل الشجرة
-/// (كل مكان مستخدم فيه AppColors.xxx رح ياخد القيمة الجديدة).
-/// -----------------------------------------------------------------
 class ThemeController extends GetxController {
   static ThemeController get instance => Get.find<ThemeController>();
-
-  final GetStorage _box = GetStorage();
+final GetStorage _box = GetStorage(AppInstance.box);
+  // final GetStorage _box = GetStorage();
   static const String _storageKey = 'app_theme';
 
   late AppThemeType currentTheme;

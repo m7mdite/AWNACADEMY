@@ -82,10 +82,6 @@ class ToothConstants {
     "84": "",
     "85": "",
   };
-  static List<String> toothLocationList=ToothConstants.toothLocationMap.keys.toList(); 
-  static const sortBy=['الأقدم أولاً','الأحدث أولاً'];
-  static const painSeverity=['الأقل أولاً','الأشد أولاً'];
-  static List<String> painSeverityList = ["0", "1", "2", "3", "4", "5"];
 
 
 }

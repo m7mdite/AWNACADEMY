@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../../services/remote/admin_remotes/admin_remote.dart';
 import '../../services/remote/crud.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../../utils/app_constants/status_request.dart';
 
 class AdminNotifyController extends GetxController {

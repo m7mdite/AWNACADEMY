@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/ai_controllers/ai_chat_controller.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../custom_app_bar.dart';
 import '../custom_icon_app_bar.dart';
 import 'chat_bubble.dart';

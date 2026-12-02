@@ -10,13 +10,12 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 import '../../api_link.dart';
+import '../../app_instance.dart';
 import '../../controllers/conversations_controllers/chat_controller.dart';
 import '../../controllers/conversations_controllers/conversations_controller.dart';
 import '../../controllers/notifications_controllers/notification_controller.dart';
 import '../../models/public_models/notification_model.dart';
 import 'websocket_events.dart';
-
-/// عنوان سيرفر الـ Socket.IO.
 
 class WebSocketService extends GetxService {
   static WebSocketService get to => Get.find();
@@ -27,7 +26,6 @@ class WebSocketService extends GetxService {
   io.Socket? _socket;
   final RxString connectionStatus = 'غير متصل'.obs;
   final RxBool isConnected = false.obs;
-
   String? _userId;
 
   final FlutterLocalNotificationsPlugin _notificationPlugin =
@@ -43,20 +41,7 @@ class WebSocketService extends GetxService {
     _initController();
   }
 
-  // ---------------------------------------------------------------------
-  // ربط NotificationController
-  // (قد يُسجَّل بعد هذا الـ service حسب ترتيب Get.put في main.dart،
-  // فبنعيد المحاولة لحد ما يصير جاهز).
-  // ---------------------------------------------------------------------
-  // void _initController() {
-  //   if (Get.isRegistered<NotificationController>()) {
-  //     _notificationController = Get.find<NotificationController>();
-  //     debugPrint('✅ NotificationController جاهز');
-  //   } else {
-  //     debugPrint('⚠️ NotificationController غير مسجل بعد، إعادة محاولة...');
-  //     Future.delayed(const Duration(milliseconds: 500), _initController);
-  //   }
-  // }
+ 
   void _initController() {
     if (Get.isRegistered<NotificationController>()) {
       _notificationController = Get.find<NotificationController>();
@@ -192,7 +177,7 @@ class WebSocketService extends GetxService {
 
   void _saveToLocalStorage(Map<String, dynamic> data) {
     try {
-      final box = GetStorage();
+      final box = GetStorage(AppInstance.box);
       final notifications = box.read<List>('notifications') ?? [];
       notifications.add({
         ...data,

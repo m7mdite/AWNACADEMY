@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../controllers/admin_controllers/ml_admin_controller.dart';
 import '../../../models/admin_models/ml_model_info.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/date_format_ar.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -31,7 +31,7 @@ class MlModelsScreen extends StatelessWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(12),
               itemCount: c.models.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (_, i) => _ModelCard(model: c.models[i], controller: c),
             ),
           );

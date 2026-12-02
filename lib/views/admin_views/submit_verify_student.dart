@@ -4,9 +4,10 @@ import 'package:get/get.dart';
 import '../../controllers/admin_controllers/admin_users_controller.dart';
 import '../../models/admin_models/veify_student_model.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../widgets/auth_text_form_field.dart';
 import '../widgets/dialog/submit_dialog.dart';
+import 'widgets/verify_category_picker.dart';
 
 // يرجى التأكد من أنك أضفت الكلاس VeifyStudentModel وجميع الكلاسات التابعة له هنا.
 
@@ -29,13 +30,14 @@ class SubmitVerifyStudent extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
             border: Border.all(color: AppColors.primary, width: 2),
-            borderRadius: AppThemeConstants.borderRadius,//AppThemeConstants.borderRadius
+            borderRadius: AppThemeConstants.borderRadius,
             color: AppColors.white
             // image: DecorationImage(image: AssetImage(AppImages.authBackground), fit: BoxFit.cover),
             ),
         margin: const EdgeInsets.all(20),
         padding: const EdgeInsets.all(20),
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -76,7 +78,7 @@ class SubmitVerifyStudent extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 ClipRRect(
-                  borderRadius: AppThemeConstants.borderRadius,//AppThemeConstants.borderRadius
+                  borderRadius: AppThemeConstants.borderRadius,
                   child: Image.network(
                     studentModel!.document!,
                     fit: BoxFit.cover,
@@ -87,7 +89,10 @@ class SubmitVerifyStudent extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 16),
+            // الأدمن يحدد فئة الطالب وقت التوثيق (إجباري)
+            const VerifyCategoryPicker(),
+            const SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -98,7 +103,7 @@ class SubmitVerifyStudent extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.success,
                     shape: RoundedRectangleBorder(
-                      borderRadius: AppThemeConstants.borderRadius,//AppThemeConstants.borderRadius
+                      borderRadius: AppThemeConstants.borderRadius,
                     ),
                   ),
                   child: const Text("توثيق"),
@@ -137,7 +142,7 @@ class SubmitVerifyStudent extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.errorAccent,
                     shape: RoundedRectangleBorder(
-                      borderRadius: AppThemeConstants.borderRadius,//AppThemeConstants.borderRadius
+                      borderRadius: AppThemeConstants.borderRadius,
                     ),
                   ),
                   child: const Text("رفض"),
@@ -146,7 +151,9 @@ class SubmitVerifyStudent extends StatelessWidget {
             ),
           ],
         ),
+        ),
       ),
     );
   }
 }
+

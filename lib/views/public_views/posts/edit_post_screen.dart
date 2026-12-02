@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../models/posts_models/post_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class EditPostScreen extends StatefulWidget {

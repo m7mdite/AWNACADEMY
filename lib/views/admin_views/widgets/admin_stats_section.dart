@@ -9,7 +9,7 @@ import '../../../controllers/admin_controllers/admin_stats_controller.dart';
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../models/admin_models/stats_model.dart';
 import '../../../utils/app_constants/app_theme_constants.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../users/admin_reports_screen.dart';
 import 'admin_menu_widgets.dart';
 
@@ -170,7 +170,7 @@ class AdminStatsSection extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AppThemeConstants.borderRadius,
           border: Border.all(color: color, width: 1),
         ),
         child: Row(

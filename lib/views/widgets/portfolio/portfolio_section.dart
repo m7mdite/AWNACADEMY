@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../../controllers/public_controllers/portfolio_controller.dart';
 import '../../../models/requests_models/portfolio_item_model.dart';
 import '../../../services/functions/show_image_preview.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../public_views/portfolio_screen.dart';
 
 /// قسم "معرض الحالات" داخل الملف الشخصي.

@@ -8,9 +8,9 @@ import '../../services/local_storge/local_user_storage.dart';
 import '../../services/remote/admin_remotes/admin_remote.dart';
 import '../../services/remote/crud.dart';
 import '../../utils/app_constants/status_request.dart';
-import '../../views/admin_views/submit_verify_student.dart';
 import '../../views/admin_views/users/admin_reports_screen.dart';
 import '../../views/widgets/dialog/submit_dialog.dart';
+import 'verify_category_controller.dart';
 
 abstract class AdminUsersController extends GetxController {
  void toAddOverSeerPage();
@@ -26,7 +26,6 @@ abstract class AdminUsersController extends GetxController {
  Future<void> getAllStudents();
  Future<void> getAllPatientes();
  void getAllVerifyStudents();
- void toSubmitVerifyStudentPage(VeifyStudentModel student);
  void logout();
 }
 
@@ -191,12 +190,12 @@ class AdminUsersControllerImpl extends AdminUsersController {
     update();
   }
 
-  @override
-  toSubmitVerifyStudentPage(VeifyStudentModel student) {
-    Get.dialog(SubmitVerifyStudent(
-      studentModel: student,
-    ));
-  }
+  // @override
+  // toSubmitVerifyStudentPage(VeifyStudentModel student) {
+  //   Get.dialog(SubmitVerifyStudent(
+  //     studentModel: student,
+  //   ));
+  // }
 
   @override
   void toReportsPage() {
@@ -204,7 +203,15 @@ class AdminUsersControllerImpl extends AdminUsersController {
   }
 
   @override
-  acceptVerifyStudent(String studentId) {
+   acceptVerifyStudent(String studentId) {
+    // فئة الطالب إجبارية وقت التوثيق
+    final categoryId = Get.isRegistered<VerifyCategoryController>()
+        ? Get.find<VerifyCategoryController>().selectedId
+        : null;
+    if (categoryId == null || categoryId.isEmpty) {
+      Get.snackbar("تنبيه", "اختر فئة الطالب قبل التوثيق");
+      return;
+    }
     Get.dialog(
       SubmitDialog(
         title: "تأكيد التوثيق",
@@ -212,8 +219,9 @@ class AdminUsersControllerImpl extends AdminUsersController {
         onTapSubmit: () async {
           statusRequest = StatusRequest.loading;
           update();
-          final result =
-              await _call(() => adminRemote.acceptVerifyStudent(studentId));
+          final result = await _call(() => adminRemote
+              .acceptVerifyStudent(studentId, data: {"category": categoryId}));
+
           switch (result) {
             case ApiSuccess(data: final body):
               Get.snackbar("${body['status'] ?? 'تم'}",

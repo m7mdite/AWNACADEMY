@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:mytoothadmin/utils/app_constants/app_theme_constants.dart';
-import 'package:mytoothadmin/utils/app_constants/colors_constant.dart';
+import 'package:mytoothadmin/utils/app_constants/app_colors.dart';
 
 import '../../server_config.dart';
 import '../../services/notification/websocket_service.dart';

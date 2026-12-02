@@ -5,7 +5,7 @@ import '../../../controllers/public_controllers/unified_setting_controller.dart'
 import '../../../controllers/theme_controller.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/app_constants/tooth_constants.dart';
 import 'case_progress_strip.dart';
 

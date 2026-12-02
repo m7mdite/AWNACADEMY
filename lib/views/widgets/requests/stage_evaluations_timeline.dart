@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mytoothadmin/utils/app_constants/app_constants.dart';
 import 'package:mytoothadmin/utils/app_constants/app_theme_constants.dart';
 
 import '../../../models/requests_models/treatment_request_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/date_format_ar.dart';
 
 /// عرض التقييمات المرحلية كخط زمني (الأحدث أولاً).

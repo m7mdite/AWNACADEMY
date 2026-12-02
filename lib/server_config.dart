@@ -7,7 +7,6 @@ class ServerConfig {
   static const defaultHost = 'localhost';
   static const defaultPort = '5000';
 
-  // box منفصل حتى ما يمسحه LocalUserStorage.clearAll() عند تسجيل الخروج
   static final GetStorage _box = GetStorage('server');
 
   static String host = defaultHost;
@@ -16,7 +15,6 @@ class ServerConfig {
 
   static String get baseUrl => 'http://$host:$port';
 
-  /// لازم تنادى بعد GetStorage.init('server')
   static Future<void> load() async {
     isConfigured = _box.hasData(_kHost);
     host = _box.read<String>(_kHost) ?? defaultHost;
@@ -39,7 +37,6 @@ class ServerConfig {
     isConfigured = false;
   }
 
-  /// يحوّل أي رابط صورة لرابط شغّال على السيرفر الحالي.
   static String? fixUrl(String? url) {
     if (url == null || url.isEmpty) return null;
     final uri = Uri.tryParse(url);

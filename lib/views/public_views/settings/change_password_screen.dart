@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../../services/session_service.dart';
 import '../../../controllers/public_controllers/public_controller.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
 import '../../../utils/app_constants/app_theme_constants.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -147,9 +147,10 @@ class ChangePasswordScreen extends StatelessWidget {
 
     // استدعاء دالة تغيير كلمة المرور من الـ Controller
     bool success = await controller.changePassword(oldPass, newPass);
-    if (success) {
-      Get.back(); // العودة للإعدادات
-      Get.snackbar('نجاح', 'تم تغيير كلمة المرور بنجاح');
+        if (success) {
+      // السيرفر أبطل التوكن الحالي، فنُنهي الجلسة محلياً ونطلب تسجيل دخول جديد
+      await SessionService.endSessionLocally(
+          message: 'تم تغيير كلمة المرور بنجاح، سجّل الدخول من جديد');
     } else {
       Get.snackbar('فشل', 'فشل تغيير كلمة المرور. تأكد من صحة الكلمة الحالية');
     }

@@ -3,7 +3,7 @@ import '../../app_route.dart';
 import '../../models/conversations_models/conversation_model.dart';
 import '../../services/remote/crud.dart';
 import '../../services/remote/public_remotes/conversations_remotes/conversation_remote.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../../utils/app_constants/status_request.dart';
 
 class ConversationsController extends GetxController {

@@ -3,7 +3,7 @@ import '../../api_link.dart';
 
 class LessonModel {
   String? sId;
-  String? time;          // "الأحد-08:00"
+  String? time; // "الأحد-08:00"
   String? hall;
   CourseInfo? course;
   CategoryInfo? category;
@@ -66,18 +66,6 @@ class LessonModel {
       return time!.split('-')[1];
     }
     return time!;
-  }
-
-  String get overseersNames {
-    if (overseers == null || overseers!.isEmpty) return 'لا يوجد';
-    return overseers!
-        .map((o) => '${o.firstName ?? ''} ${o.fatherName ?? ''} ${o.lastName ?? ''}'.trim())
-        .join('، ');
-  }
-
-  String get shortOverseers {
-    if (overseers == null || overseers!.isEmpty) return 'لا يوجد';
-    return overseers!.map((o) => o.firstName ?? '').join('، ');
   }
 }
 
@@ -168,7 +156,8 @@ class ProfilePhoto {
   String? url;
   ProfilePhoto({this.url});
   ProfilePhoto.fromJson(Map<String, dynamic> json) {
-url = ApiLink.fixUrl(json['url']);  }
+    url = ApiLink.fixUrl(json['url']);
+  }
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['url'] = url;

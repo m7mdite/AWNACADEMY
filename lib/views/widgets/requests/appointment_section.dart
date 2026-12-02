@@ -5,7 +5,7 @@ import '../../../controllers/public_controllers/appointment_controller.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../models/requests_models/appointment_model.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/date_format_ar.dart';
 
 /// قسم "الموعد" داخل تفاصيل الطلب (يظهر للجميع على الطلبات قيد المعالجة).

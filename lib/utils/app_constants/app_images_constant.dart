@@ -15,7 +15,7 @@ class AppImages {
       ? ThemeController.instance.currentTheme
       : AppThemeType.blue;
 
-  /// خلفية شاشة تسجيل الدخول / إنشاء الحساب
+  
   static String get authBackground {
     switch (_theme) {
       case AppThemeType.dark:

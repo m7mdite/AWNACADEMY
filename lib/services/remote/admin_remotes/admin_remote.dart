@@ -24,8 +24,8 @@ class AdminRemote {
   Future<ApiResult> getAllVerifyStudents() =>
       crud.getData(ApiLink.getAllVerifyStudents);
 
-  Future<ApiResult> acceptVerifyStudent(String studentId) =>
-      crud.postData('${ApiLink.acceptVerifyStudent}/$studentId', {});
+ Future<ApiResult> acceptVerifyStudent(String studentId, {Map? data}) =>
+      crud.postData('${ApiLink.acceptVerifyStudent}/$studentId', data ?? {});
 
   Future<ApiResult> rejectVerifyStudent(String studentId, {Map? data}) =>
       crud.postData(
@@ -37,12 +37,12 @@ class AdminRemote {
   Future<ApiResult> getAllCourses() => crud.getData(ApiLink.getAllCourses);
 
   Future<ApiResult> getAllTreatments() =>
-      crud.getData(ApiLink.getAllTreatments);
+      crud.getData(ApiLink.treatments);
 
   Future<ApiResult> getAllCategory() => crud.getData(ApiLink.getAllCategory);
 
   Future<ApiResult> addTreatment(Map data) =>
-      crud.postData(ApiLink.addTreatment, data);
+      crud.postData(ApiLink.treatments, data);
 
   Future<ApiResult> addCourse(Map data) =>
       crud.postData(ApiLink.addCourse, data);
@@ -79,25 +79,6 @@ class AdminRemote {
   Future<ApiResult> deleteTreatmentRequest(String id) =>
       crud.deleteData(ApiLink.requests, id);
 
-  /// تحديث/رفض طلب.
-  /// ⚠️ الراوت في الباك PUT حسب تعليقك القديم، لكن الكود كان يرسل POST
-  /// وأبقيته كما هو. إن فشل التحديث فجرّب crud.putData(..., id: id).
-  Future<ApiResult> updateTreatmentRequest(String id, Map data) =>
-      crud.postData('${ApiLink.requests}/$id', data);
-
-  /// قبول الطلب وتعيين مشرف: POST /api/request/accept/:id/:overseer
-  Future<ApiResult> acceptRequest(String id, String overseerId) =>
-      crud.postData('${ApiLink.acceptRequest}/$id/$overseerId', {});
-
-  /// إعادة تعيين مشرف: PUT /api/request/reassign-overseer/:id/:overseer
-  /// (تصحيح: كان الرابط القديم نسبيًا بدون عنوان السيرفر، وكان يرسل POST).
-  Future<ApiResult> reassignOverseer(String id, String overseerId) =>
-      crud.putData('${ApiLink.dunningOverseer}/$id', {}, id: overseerId);
-
-  /// جلب مشرفي كورس معيّن: GET /api/request/course-overseers/:id
-  /// (تصحيح: الرابط القديم كان نسبيًا بدون عنوان السيرفر).
-  Future<ApiResult> getCourseOverseers(String courseId) =>
-      crud.getData('${ApiLink.getOverSeerForCourse}/$courseId');
 
   // ========== الإعلانات ==========
   Future<ApiResult> getAllAdvertisements() =>

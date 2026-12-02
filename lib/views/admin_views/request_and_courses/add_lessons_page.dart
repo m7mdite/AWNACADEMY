@@ -7,7 +7,7 @@ import '../../../controllers/admin_controllers/admin_request_controller.dart';
 import '../../../models/admin_models/course_model.dart';
 import '../../../models/public_models/profile_model.dart';
 import '../../../utils/app_constants/app_constants.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/botton_controller.dart';
 import '../../widgets/custom_app_bar.dart';
 

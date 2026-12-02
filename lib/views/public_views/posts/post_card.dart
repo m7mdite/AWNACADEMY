@@ -5,7 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../models/posts_models/post_model.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import 'edit_post_screen.dart';
 import 'post_detail_screen.dart';
 

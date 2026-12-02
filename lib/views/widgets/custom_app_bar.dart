@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../utils/app_constants/app_theme.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../public_views/notifications_view.dart';
 import 'custom_icon_app_bar.dart';
 
@@ -153,11 +153,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           Get.to(() => const NotificationsView());
         },
       ),
-      if (isStudent && !isVerified)
-        IconButton(
-          icon: const Icon(Icons.verified_user_outlined, color: AppColors.white),
-          onPressed: () => Get.toNamed('/viewVerify'),
-        ),
+      
     ];
   }
 

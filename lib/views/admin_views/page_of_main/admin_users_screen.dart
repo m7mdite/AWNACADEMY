@@ -5,12 +5,13 @@ import 'package:get/get.dart';
 
 import '../../../controllers/admin_controllers/admin_users_controller.dart';
 import '../../../services/functions/reset_server.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
 import '../widgets/admin_menu_widgets.dart';
 import '../users/admin_actions_screen.dart';
 import '../ml/ml_models_screen.dart';
+import '../users/category_requests_screen.dart';
 
 class AdminUsersScreen extends StatelessWidget {
   final AdminUsersControllerImpl controller = Get.put(
@@ -139,13 +140,21 @@ class AdminUsersScreen extends StatelessWidget {
                             color: AppColors.error,
                             onTap: () => controller.toReportsPage(),
                           ),
-                           AdminMenuCard(
+                          AdminMenuCard(
+                            title: 'طلبات تغيير الفئة',
+                            icon: Icons.swap_horiz,
+                            color: AppColors.primaryAccent,
+                            onTap: () =>
+                                Get.to(() => const CategoryRequestsScreen()),
+                          ),
+                          AdminMenuCard(
                             title: 'سجل الإجراءات',
                             icon: Icons.history,
                             color: AppColors.primaryAccent,
-                            onTap: () => Get.to(() => const AdminActionsScreen()),
+                            onTap: () =>
+                                Get.to(() => const AdminActionsScreen()),
                           ),
-                           AdminMenuCard(
+                          AdminMenuCard(
                             title: 'الموديلات الذكية',
                             icon: Icons.psychology_outlined,
                             color: AppColors.primaryAccent,

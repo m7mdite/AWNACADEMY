@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../public_views/chats/conversations_screen.dart';
 
 class CustomIconAppBar extends StatelessWidget {

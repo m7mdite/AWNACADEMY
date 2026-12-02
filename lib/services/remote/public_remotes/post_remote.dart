@@ -71,7 +71,7 @@ class PostRemote {
       crud.postData('${ApiLink.comments}/$postId', {'content': content});
 
   Future<ApiResult> likeComment(String commentId) =>
-      crud.postData('${ApiLink.comments}/comments/$commentId/like', {});
+      crud.postData('${ApiLink.comments}/$commentId/like', {});
 
   /// الموافقة على منشور معلّق (للأدمن).
   Future<ApiResult> acceptPendingPost(String postId) =>

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
+import 'app_instance.dart'; 
 import 'app_route.dart';
 import 'bindings/general_binding.dart';
 import 'controllers/notifications_controllers/notification_controller.dart';
@@ -14,10 +14,11 @@ import 'services/remote/public_remotes/unified_profile_remote.dart';
 import 'services/notification/websocket_service.dart';
 import 'services/session_service.dart';
 
-Future<void> main() async {
+Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GetStorage.init();          // لازم أولاً
-  await GetStorage.init('server');  // box إعداد السيرفر
+  AppInstance.name = args.isNotEmpty ? args.first : 'default'; 
+  await GetStorage.init(AppInstance.box);           
+  await GetStorage.init('server'); 
   await ServerConfig.load();
 
   Get.put(SecureStorageService(), permanent: true);
@@ -47,7 +48,7 @@ class MyApp extends StatelessWidget {
               ServerConfig.isConfigured ? AppRroute.splash : '/server-setup',
           getPages: routes,
           debugShowCheckedModeBanner: false,
-          title: 'final',
+          title: 'AWNAdmins',
         );
       },
     );

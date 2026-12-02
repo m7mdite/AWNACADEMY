@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/admin_controllers/admin_users_controller.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/app_constants/status_request.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../submit_verify_student.dart';
@@ -40,7 +41,7 @@ class ViewVerifyStudentsPage extends StatelessWidget {
                     horizontalTitleGap: 10,
                     shape: RoundedRectangleBorder(
                       side: BorderSide(color: AppColors.primary),
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: AppThemeConstants.borderRadius,
                     ),
                     trailing: Icon(Icons.person),
                     leading:  student.document != null 
@@ -62,12 +63,15 @@ class ViewVerifyStudentsPage extends StatelessWidget {
                       "${student.studentProfile?.firstName ?? ''} ${student.studentProfile?.lastName ?? ''}".trim().isEmpty
                         ? "No Name"
                         : "${student.studentProfile?.firstName ?? ''} ${student.studentProfile?.fatherName ?? ''} ${student.studentProfile?.lastName ?? ''}"),
-                    subtitle: Row(
+                    subtitle: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text("Email: ${student.studentProfile?.universityNumber ?? 'No Email'}"),
+                        Text("الرقم الجامعي: ${student.studentProfile?.universityNumber ?? 'No Email'}"),
                         
+                        Text("تاريخ التحديث: ${'${student.updatedAt.toString().split('-')[0]}-${student.updatedAt.toString().split('-')[1]}'}"),
                       ],
                     ),
+                    isThreeLine: true,
                   ), 
                 ),
               );

@@ -7,7 +7,7 @@ import '../../../controllers/public_controllers/unified_setting_controller.dart'
 import '../../../controllers/theme_controller.dart';
 import '../../../services/local_storge/local_user_storage.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_photo_app_bar.dart';
 import '../../widgets/posts/pending_posts_button.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/requests_models/treatment_request_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/date_format_ar.dart';
 
 /// كرت "سبب الرفض" داخل تفاصيل الطلب المرفوض (يختفي لأي طلب غير مرفوض).

@@ -48,9 +48,5 @@ class SecureStorageService {
     }
   }
 
-  Future<void> clearAll() async {
-    if (shouldUseSecureStorage) {
-      await _storage.deleteAll();
-    }
-  }
+ 
 }

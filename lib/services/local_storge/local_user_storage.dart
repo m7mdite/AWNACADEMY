@@ -5,12 +5,13 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../api_link.dart';
 import 'secure_storage_service.dart';
-
+import '../../app_instance.dart';
 class LocalUserStorage extends GetxService {
   static const String _profilePrefix = 'profile_';
   static const String _tokenKey = 'token';
   static const String _roleKey = 'role';
-  final GetStorage _box = GetStorage();
+  // final GetStorage _box = GetStorage();
+  final GetStorage _box = GetStorage(AppInstance.box);
   final SecureStorageService _secureStorage = Get.find<SecureStorageService>();
   String? _cachedToken;
   String? _cachedRole;
@@ -20,14 +21,9 @@ String? getRoleSync() => _cachedRole ?? _box.read(_roleKey);
   bool get _useSecureStorage => !kIsWeb && !Platform.isWindows;
 
 // ==============================================================
-  Future<void> saveSeenOnboarding() async {
-    await _box.write('has_seen_onboarding', true);
-  }
+  
 
-  Future<bool> hasSeenOnboarding() async {
-    final value = _box.read('has_seen_onboarding') ?? false;
-    return value;
-  }
+
 
   // ============ التوكن والدور (تخزين آمن مع كاش) ============
   Future<void> saveToken(String token) async {
@@ -143,12 +139,9 @@ String? getRoleSync() => _cachedRole ?? _box.read(_roleKey);
 
   Future<void> saveCompletedCases(int count) async =>
       await _box.write('${_profilePrefix}completed_cases', count);
-  int getCompletedCases() => _box.read('${_profilePrefix}completed_cases') ?? 0;
 
   Future<void> saveInProgressCases(int count) async =>
       await _box.write('${_profilePrefix}in_progress_cases', count);
-  int getInProgressCases() =>
-      _box.read('${_profilePrefix}in_progress_cases') ?? 0;
 
   Future<void> saveProfilePhotoPublicId(String? id) async =>
       await _box.write('${_profilePrefix}photo_public_id', id);
@@ -179,7 +172,6 @@ String? getProfilePicture() =>
     return token != null && token.isNotEmpty;
   }
 
-  bool hasData() => getId() != null || getUserId() != null;
 
   Future<void> clearAll() async {
     await deleteToken();
@@ -187,14 +179,7 @@ String? getProfilePicture() =>
     await _box.erase();
   }
 
-  Future<void> clearProfileData() async {
-    final keys =
-        _box.getKeys().where((k) => k.toString().startsWith(_profilePrefix));
-    for (var key in keys) {
-      await _box.remove(key);
-    }
-    await _box.remove(_profilePrefix);
-  }
+  
 
   // ============ حفظ جميع البيانات من JSON (API) ============
   Future<void> saveAllFromJson(Map<String, dynamic> json) async {

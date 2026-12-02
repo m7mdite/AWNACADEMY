@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../controllers/conversations_controllers/conversations_controller.dart';
 import '../../../controllers/public_controllers/admins_controller.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 class ContactAdminScreen extends StatelessWidget {
   final AdminsController controller = Get.put(AdminsController());

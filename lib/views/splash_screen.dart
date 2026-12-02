@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../app_route.dart';
 import '../services/local_storge/local_user_storage.dart';
 import '../services/notification/websocket_service.dart';
-import '../utils/app_constants/colors_constant.dart';
+import '../utils/app_constants/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
 import '../../../utils/app_constants/app_theme_constants.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 
 class SubmitDialog extends StatelessWidget {
   final String title;

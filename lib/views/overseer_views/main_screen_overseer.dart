@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/overseer_controllers/main_overseer_controller.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../widgets/bottom_navigation_bar_icon.dart';
 
 class MainScreenOverseer extends StatelessWidget {

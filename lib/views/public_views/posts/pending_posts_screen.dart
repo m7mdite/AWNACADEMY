@@ -5,7 +5,7 @@ import '../../../app_route.dart';
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../services/local_storge/local_user_storage.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 import 'post_card.dart';
 

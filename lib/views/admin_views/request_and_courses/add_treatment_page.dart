@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../controllers/admin_controllers/admin_request_controller.dart';
 import '../../../models/admin_models/course_model.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/app_constants/status_request.dart';
 import '../../widgets/custom_app_bar.dart';
 

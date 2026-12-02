@@ -4,7 +4,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import '../../../utils/app_constants/app_images_constant.dart';
 import '../../../utils/app_constants/app_theme_constants.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 
 /// خلفية الصفحة بنفس أسلوب شاشات المشرف (صورة الثيم الحالية).
 class AdminPageBackground extends StatelessWidget {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_images_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 
 class BottonContainer extends StatelessWidget {
   final String body;
@@ -33,7 +34,7 @@ class BottonContainer extends StatelessWidget {
           image: selected
               ? DecorationImage(
                   image: AssetImage(
-                      "images/images_asnan/a73e4065-5ddb-48a0-abdb-07db5334d9e9.jpeg"),
+                      AppImages.authBackground),
                   fit: BoxFit.cover,
                 )
               : null,

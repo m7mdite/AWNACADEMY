@@ -5,7 +5,7 @@ import '../../services/remote/public_remotes/public_remote.dart';
 import '../../utils/app_constants/status_request.dart';
 
 class PublicController extends GetxController {
-  late StatusRequest statusRequest;
+   StatusRequest statusRequest=StatusRequest.none;
   PublicRemote publicRemote = PublicRemote(Get.find());
   ProfileModel? otherProfile;
 

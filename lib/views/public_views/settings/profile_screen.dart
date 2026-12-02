@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../../utils/app_constants/status_request.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
@@ -157,82 +157,14 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
             
-            if (['student', 'overseer', 'patient'].contains(controller.role.value)) ...[
+            if (['overseer'].contains(controller.role.value)) ...[
                     const SizedBox(height: 12),
                     const PortfolioSection(userId: 'me'),
                   ],
                   // ===== بيانات المريض =====
-                  if (controller.role.value == 'patient') ...[
-                    const SizedBox(height: 12),
-                    _buildAnimatedItem(
-                      position: 6,
-                      child: _buildSectionHeader(Icons.health_and_safety, 'معلومات صحية'),
-                    ),
-                    _buildAnimatedItem(
-                      position: 7,
-                      child: _buildInfoCard(
-                        icon: Icons.cake,
-                        label: 'العمر',
-                        value: '${controller.age.value} سنة',
-                      ),
-                    ),
-                    _buildAnimatedItem(
-                      position: 8,
-                      child: _buildInfoCard(
-                        icon: Icons.people,
-                        label: 'الجنس',
-                        value: controller.gender.value == 'male' ? 'ذكر' : 'أنثى',
-                      ),
-                    ),
-                  ],
-              
-                  // ===== بيانات الطالب (مع فصل السنة والفئة) =====
-                  if (controller.role.value == 'student') ...[
-                    const SizedBox(height: 12),
-                    _buildAnimatedItem(
-                      position: 6,
-                      child: _buildSectionHeader(Icons.school, 'معلومات أكاديمية'),
-                    ),
-                    _buildAnimatedItem(
-                      position: 7,
-                      child: _buildInfoCard(
-                        icon: Icons.numbers,
-                        label: 'الرقم الجامعي',
-                        value: controller.universityNumber.value,
-                        onTap: () => _copyToClipboard(controller.universityNumber.value),
-                      ),
-                    ),
-                    // ----- السنة (بطاقة منفصلة) -----
-                    _buildAnimatedItem(
-                      position: 8,
-                      child: _buildInfoCard(
-                        icon: Icons.calendar_month,
-                        label: 'السنة الدراسية',
-                        value: _getYearFromCategory(controller.category.value),
-                      ),
-                    ),
-                    // ----- الفئة (بطاقة منفصلة) -----
-                    _buildAnimatedItem(
-                      position: 9,
-                      child: _buildInfoCard(
-                        icon: Icons.category,
-                        label: 'الفئة',
-                        value: _getCategoryName(controller.category.value),
-                      ),
-                    ),
-                    _buildAnimatedItem(
-                      position: 10,
-                      child: _buildInfoCard(
-                        icon: Icons.verified,
-                        label: 'حالة التوثيق',
-                        value: controller.localStorage.isVerified() ? 'موثق ✅' : 'غير موثق ❌',
-                        isVerified: controller.localStorage.isVerified(),
-                      ),
-                    ),
-                  ],
-              
+                  
                   // ===== إحصائيات الحالات (للطالب والمشرف) =====
-                  if (controller.role.value == 'student' || controller.role.value == 'overseer') ...[
+                  if ( controller.role.value == 'overseer') ...[
                     const SizedBox(height: 12),
                     _buildAnimatedItem(
                       position: 11,
@@ -252,36 +184,6 @@ class ProfileScreen extends StatelessWidget {
         );
       }),
     );
-  }
-
-  // ===================== دوال تحليل الفئة =====================
-  String _getYearFromCategory(String raw) {
-    if (raw.isEmpty) return '';
-    // محاولة استخراج الرقم الأول
-    final match = RegExp(r'^(\d+)').firstMatch(raw);
-    if (match != null) {
-      return match.group(1) ?? '';
-    }
-    return '';
-  }
-
-  String _getCategoryName(String raw) {
-    if (raw.isEmpty) return '';
-    // إذا كان النص يحتوي على "." أو "_" نأخذ الجزء الثاني
-    if (raw.contains('.')) {
-      final parts = raw.split('.');
-      if (parts.length >= 2) return parts[1].trim();
-    }
-    if (raw.contains('_')) {
-      final parts = raw.split('_');
-      if (parts.length >= 2) return parts[1].trim();
-    }
-    // إذا كان الرقم الأول متبوعاً بحروف (مثل "4طب_أسنان")
-    final match = RegExp(r'^\d+(.*)').firstMatch(raw);
-    if (match != null) {
-      return match.group(1)?.trim() ?? raw;
-    }
-    return raw;
   }
 
   // ===================== أنيميشن =====================

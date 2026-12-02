@@ -9,16 +9,12 @@ import '../../services/remote/crud.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../../views/widgets/dialog/submit_dialog.dart';
 import '../../app_route.dart';
-import '../../services/functions/upload_picture.dart';
 import '../../services/session_service.dart';
-import '../../services/notification/websocket_service.dart';
 
 class UnifiedSettingController extends GetxController {
   final localStorage = Get.find<LocalUserStorage>(); 
-  WebSocketService webSocketService = Get.find<WebSocketService>();
 
   final UnifiedProfileRemote remote = UnifiedProfileRemote(Get.find());
-  File? document;
   Rx<StatusRequest> statusRequest = StatusRequest.none.obs;
   RxString profilePicture = "".obs;
   RxString fullName = "".obs;
@@ -139,63 +135,19 @@ class UnifiedSettingController extends GetxController {
     update();
   }
 
-  void toEditProfile() {
-    Get.toNamed(AppRroute.unifiedEditProfile);
-  }
+  
 
   void toShowProfile() {
     Get.toNamed(AppRroute.unifiedProfileScreen);
   }
 
-  void toChangePassword() {
-    Get.toNamed(AppRroute.changePassword);
-  }
+  
 
-  void toPrivacyPolicy() {
-    Get.toNamed(AppRroute.privacyPolicy);
-  }
+ 
 
-  void toContactSupport() {
-    Get.toNamed(AppRroute.contactSupport);
-  }
+  
 
-  void toVerifypage() {
-    Get.toNamed(AppRroute.viewVerify);
-  }
-
-  Future<void> uploadVerifyDocument() async {
-    File? pickedImage = await uploadPicture();
-    if (document != pickedImage) update();
-    if (pickedImage != null) {
-      document = pickedImage;
-      update();
-    }
-    update();
-  }
-
-  Future<void> verifyDocument() async {
-    if (document == null) {
-      Get.snackbar("خطأ", "الرجاء تحميل صورة البطاقة الجامعية");
-      return;
-    }
-    Get.dialog(
-      SubmitDialog(
-        title: "تأكيد",
-        question: "هل أنت متأكد من رغبتك في تقديم طلب التوثيق؟ ",
-        onTapSubmit: () async {
-          final result = await remote.sendVerifyDocument(document!);
-          switch (result) {
-            case ApiSuccess():
-              Get.snackbar("تم", "تم تقديم طلب التوثيق بنجاح");
-            case ApiFailure(:final message):
-              Get.snackbar("خطأ", message ?? "تعذر تقديم طلب التوثيق");
-          }
-          await Future.delayed(const Duration(seconds: 1));
-          Get.close(1);
-        },
-      ),
-    );
-  }
+  
 
   void confirmLogOut() {
     Get.dialog(

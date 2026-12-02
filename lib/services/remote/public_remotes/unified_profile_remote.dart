@@ -15,7 +15,4 @@ class UnifiedProfileRemote {
   Future<ApiResult> uploadProfilePicture(File image) =>
       crud.putDataWithFiles(ApiLink.photo, {}, [image.path], 'profile_photo');
 
-  /// إرسال وثيقة التوثيق (POST مع ملف واحد).
-  Future<ApiResult> sendVerifyDocument(File image) =>
-      crud.postDataWithFiles(ApiLink.verify, {}, [image.path], 'document');
 }

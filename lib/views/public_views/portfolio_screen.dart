@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/public_controllers/portfolio_controller.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../widgets/portfolio/portfolio_section.dart';
 
 /// صفحة "عرض الكل" لمعرض الحالات (لصاحب الملف). تستخدم نفس الكنترولر الذي أنشأه PortfolioSection.

@@ -8,7 +8,7 @@ import '../../../models/conversations_models/conversation_model.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../services/local_storge/local_user_storage.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class ConversationsScreen extends StatelessWidget {
@@ -22,7 +22,7 @@ class ConversationsScreen extends StatelessWidget {
       builder: (_) {
         return Scaffold(
           backgroundColor: AppColors.background, // ✅
-          appBar: CustomAppBar(title: 'المحادثات', centerTitle: true),
+          appBar: CustomAppBar(title: 'المحادثات', centerTitle: true,),
           body: Column(
             children: [
               Material(

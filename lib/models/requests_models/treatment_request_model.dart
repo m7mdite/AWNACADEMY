@@ -21,7 +21,7 @@ class TreatmentRequestModel {
   int? rating; 
   String? feedback; 
 
-  Course? courseInfoAlt;
+  CourseInfo? courseInfoAlt;
    String? rejectionNote; 
   String? rejectedAt;
   String? completedAt;
@@ -94,7 +94,7 @@ class TreatmentRequestModel {
           : null,
 
       courseInfoAlt: json['course_info'] != null && json['course_info'] is Map
-          ? Course.fromJson(json['course_info'])
+          ? CourseInfo.fromJson(json['course_info'])
           : null,
 
       caseTypeId: json['case_type'] is String ? json['case_type'] : null,
@@ -141,32 +141,11 @@ String toString() {
     return data;
   }
 
-  // Getters للوصول السهل
-  String? getPatientFullName() {
-    if (patient != null) {
-      final parts = [patient!.firstName, patient!.fatherName, patient!.lastName]
-          .where((part) => part != null && part.isNotEmpty)
-          .join(' ');
-      return parts.isNotEmpty ? parts : null;
-    }
-    return null;
-  }
 
-  String? getCaseTypeName() {
-    return caseType?.caseType ?? caseTypeId;
-  }
+  
 
-  String? getCourseName() {
-    return courseInfo?.courseName ?? courseInfoAlt?.courseName;
-  }
+  
 
-  String? getCourseId() {
-    return courseInfo?.sId ?? courseInfoAlt?.sId;
-  }
-
-  bool isProcessingRequest() {
-    return status != null || stageEvaluations != null;
-  }
 }
 
 // باقي الكلاسات المساعدة كما هي...
@@ -324,24 +303,7 @@ class CourseInfo {
   }
 }
 
-class Course {
-  String? sId;
-  String? courseName;
 
-  Course({this.sId, this.courseName});
-
-  Course.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    courseName = json['course_name'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['course_name'] = courseName;
-    return data;
-  }
-}
 
 class StageEvaluation {
   String? text;

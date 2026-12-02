@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/overseer_controllers/overseer_requests_controller.dart';
 import '../../models/requests_models/treatment_request_model.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../widgets/custom_app_bar.dart';
 import '../widgets/default_no_data.dart';
 import '../widgets/requests/card_request_processing.dart';

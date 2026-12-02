@@ -5,7 +5,7 @@ class AdminReportsRemote {
   final Crud crud;
   AdminReportsRemote(this.crud);
 
-  Future<ApiResult> getPendingReports() => crud.getData(ApiLink.adminReports);
+  Future<ApiResult> getPendingReports() => crud.getData(ApiLink.report);
 
   /// مراجعة البلاغ (تعليم كمقروء + إضافة ملاحظة اختيارية).
   Future<ApiResult> reviewReport(String reportId, {String? note}) =>

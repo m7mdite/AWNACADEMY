@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../controllers/admin_controllers/admin_home_controller.dart';
 import '../../utils/app_constants/app_images_constant.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../widgets/custom_app_bar.dart';
 
 class AdvertisementManagementScreen extends StatelessWidget {

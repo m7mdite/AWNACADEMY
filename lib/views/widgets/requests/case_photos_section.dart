@@ -8,7 +8,7 @@ import '../../../models/requests_models/case_photos_model.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../services/functions/show_snack.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 
 /// قسم "صور الحالة" (قبل / بعد المعالجة) داخل تفاصيل الطلب - نسخة المشرف.
 /// - المشرف + طلب قيد المعالجة: يشوف الصورتين ويقدر يطلب إعادة تصوير.

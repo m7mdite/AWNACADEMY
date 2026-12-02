@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../controllers/admin_controllers/admin_notify_controller.dart';
 import '../../utils/app_constants/app_images_constant.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 
 class AdminNotifyDialog extends StatelessWidget {
   const AdminNotifyDialog({super.key});

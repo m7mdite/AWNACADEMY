@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'colors_constant.dart';
+import 'app_colors.dart';
 
 class AppGradients {
   static LinearGradient get arcticFrostGradient => LinearGradient(

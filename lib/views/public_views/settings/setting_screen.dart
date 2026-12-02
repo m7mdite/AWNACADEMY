@@ -3,14 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../services/functions/reset_server.dart';
 import '../../../services/functions/upload_picture.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
 import '../../../utils/app_constants/app_theme_constants.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/build_developer_credit.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
@@ -26,7 +25,6 @@ import 'privacy_policy_screen.dart';
 class SettingScreen extends StatelessWidget {
   final UnifiedSettingController controller =
       Get.find<UnifiedSettingController>();
-  final ImagePicker picker = ImagePicker();
 
   SettingScreen({super.key});
 
@@ -176,26 +174,6 @@ class SettingScreen extends StatelessWidget {
                     ),
                   ),
 
-                  // === 4. طلب التوثيق ===
-                  if (controller.role.value == 'student' &&
-                      !controller.isVerified.value)
-                    _buildAnimatedItem(
-                      position: 3,
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 30),
-                          Center(
-                            child: DefaultContainerProfile(
-                              color: AppColors.primary,
-                              title: "طلب التوثيق",
-                              icon: Icons.real_estate_agent_outlined,
-                              onTap: controller.toVerifypage,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  const SizedBox(height: 30),
 
                   // === 5. تغيير الثيم ===
                   _buildAnimatedItem(

@@ -5,7 +5,7 @@ import 'dart:io';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../services/local_storge/local_user_storage.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -68,7 +68,7 @@ class UnifiedEditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     final isVerified = localStorage.isVerified();
     final role = controller.role.value;
-    bool disableNameAndUniversity = (role == 'student' || role == 'overseer') && isVerified;
+    bool disableNameAndUniversity = ( role == 'overseer') && isVerified;
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -159,17 +159,8 @@ class UnifiedEditProfileScreenState extends State<EditProfileScreen> {
                               _buildField("رقم الهاتف", phoneController, keyboardType: TextInputType.phone),
                               const SizedBox(height: 12),
                               _buildField("نبذة عني", bioController, maxLines: 3),
-                              if (role == 'student') ...[
-                                const SizedBox(height: 12),
-                                _buildField("الرقم الجامعي", universityNumberController,
-                                    enabled: !disableNameAndUniversity, keyboardType: TextInputType.number),
-                              ],
-                              if (role == 'patient') ...[
-                                const SizedBox(height: 12),
-                                _buildField("العمر", ageController, keyboardType: TextInputType.number),
-                                const SizedBox(height: 12),
-                                _buildDropdown(),
-                              ],
+                              
+                              
                               const SizedBox(height: 30),
                             ],
                           ),
@@ -211,31 +202,8 @@ class UnifiedEditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildDropdown() {
-    return DropdownButtonFormField<String>(
-      initialValue: genderController.text.isEmpty ? null : genderController.text,
-      decoration: InputDecoration(
-        labelText: "الجنس",
-        labelStyle: TextStyle(color: AppColors.primary700),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: AppColors.primary200)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: AppColors.primary, width: 2)),
-        filled: true,
-        fillColor: AppColors.white,
-      ),
-      items: const [
-        DropdownMenuItem(value: 'ذكر', child: Text('ذكر')),
-        DropdownMenuItem(value: 'أنثى', child: Text('أنثى')),
-      ],
-      onChanged: (value) {
-        if (value != null) genderController.text = value;
-      },
-    );
-  }
 
   Future<File?> showImagePickerDialog() async {
-    // يمكنك استخدام دالة uploadPicture الموجودة لديك (bottom sheet) كما هي
-    // هنا سأستخدم مثالاً مبسطاً:
     final result = await Get.dialog<File?>(
       AlertDialog(
         title: const Text("اختر مصدر الصورة"),
@@ -272,13 +240,7 @@ class UnifiedEditProfileScreenState extends State<EditProfileScreen> {
         'phone_number': phoneController.text.trim(),
         'bio': bioController.text.trim(),
       };
-      if (controller.role.value == 'student') {
-        updatedData['university_number'] = universityNumberController.text.trim();
-      }
-      if (controller.role.value == 'patient') {
-        updatedData['age'] = ageController.text.trim();
-        updatedData['gender'] = genderController.text.trim() == 'ذكر' ? 'male' : 'female';
-      }
+      
       await controller.updateProfileData(updatedData);
     }
   }

@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import '../../../controllers/admin_controllers/admin_request_controller.dart';
 import '../../../models/admin_models/lesson_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/colors_constant.dart';
+import '../../../utils/app_constants/app_colors.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class WeeklyScheduleScreen extends StatelessWidget {

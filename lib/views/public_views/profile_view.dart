@@ -8,7 +8,7 @@ import '../../models/public_models/profile_model.dart';
 import '../../services/functions/show_image_preview.dart';
 import '../../utils/app_constants/app_images_constant.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
+import '../../utils/app_constants/app_colors.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../widgets/dialog/report_user_dialog.dart';
 import '../widgets/portfolio/portfolio_section.dart';
