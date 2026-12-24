@@ -1,17 +1,7 @@
-# mytoothadmin
+# تطبيق عون - AWN 
+مشروع تخرج نال على 96% 
+إشراف الدكتورة هبة أبو أحمد
+تطبيق لإدارة المعالجات السنية المجانية في طب الاسنان في الجامعات
+يربط الطلاب بالمرضى والمشرفين والإدارة ويحقق دورة متكاملة للطلبات من البداية وحتى الارشفة وإلى خوارزميات التعلم الآلي والشبكات العصبية
+# هذا التطبيق مخصص للمشرفين والإدارة ويوجد تطبيق آخر للطلاب والمرضى وموقع رديف للمرضى والضيوف 
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
