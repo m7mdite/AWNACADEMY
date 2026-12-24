@@ -7,6 +7,7 @@ import '../../services/functions/show_snack.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../services/remote/admin_remotes/admin_remote.dart';
 import '../../services/remote/crud.dart';
+import '../../services/session_service.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../../views/admin_views/users/admin_reports_screen.dart';
 import '../../views/widgets/dialog/submit_dialog.dart';
@@ -276,18 +277,15 @@ class AdminUsersControllerImpl extends AdminUsersController {
   }
 
   @override
-  logout() async {
-    Get.dialog(
-      SubmitDialog(
-        title: "تسجيل الخروج",
-        question: "هل أنت متأكد من رغبتك بتسجيل الخروج؟",
-        onTapSubmit: () async {
-          await Get.find<LocalUserStorage>().deleteToken();
-          await Get.find<LocalUserStorage>().deleteRole();
-          await Get.find<LocalUserStorage>().clearAll();
-          Get.offAllNamed(AppRroute.auth);
-        },
-      ),
-    );
-  }
+logout() async {
+  Get.dialog(
+    SubmitDialog(
+      title: "تسجيل الخروج",
+      question: "هل أنت متأكد من رغبتك بتسجيل الخروج؟",
+      onTapSubmit: () async {
+        await SessionService.logout();
+      },
+    ),
+  );
+}
 }

@@ -173,6 +173,8 @@ class SettingScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 30),
+
 
 
                   // === 5. تغيير الثيم ===
